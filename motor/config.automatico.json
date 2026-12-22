@@ -1,5 +1,5 @@
 {
-  "carpeta_entrada": "datos_demo",
-  "plantilla": "config.demo.json",
+  "carpeta_entrada": "datos_reales",
+  "plantilla": "config.operacion.json",
   "metas_por_periodo": {}
 }

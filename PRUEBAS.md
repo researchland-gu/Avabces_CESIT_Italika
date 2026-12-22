@@ -1,10 +1,12 @@
-# Fase 4: registro de pruebas
-19 pruebas unitarias/integración aprobadas en Python local (9 de la demo y 10 del adaptador).
-- Detección automática por nombre/hoja.
-- 5 documentos, formatos, Pilar_2, FUNICO sin duplicados en histórico de ejemplo.
-- 4 documentos, omisión Mapa al faltar 2 CP.
-- ZIP exclusivamente XLSX; no sobrescritura en destino existente; metas opcionales.
-- Archivos con rol o ruta incorrecta, estructura XLSX falsa y XML DTD rechazados.
-- Consolidado posterior rechazado.
-- UI estática sin formularios ni fetch; comprobaciones sintácticas de scripts JS.
-Pendiente: creación del worker en el dominio Posit, descarga e inicialización del runtime Pyodide, memoria/rendimiento en navegador, descarga Blob y prueba sin red; no usar información real.
+# Registro interno de validación de la entrega
+
+No se incorpora una modalidad de prueba en la interfaz operativa. Para validar el código se usaron archivos sintéticos exclusivamente en el entorno de desarrollo.
+
+- 19 pruebas unitarias/integración en CPython: aprobadas (detección, formatos, Pilar_2, FUNICO, C.P. primera coincidencia, corte parcial, ZIP, protección de destino, límites/estructura XLSX y metas).
+- Motor real Pyodide 0.28.3, openpyxl 3.1.5: caso completo (5 XLSX, 8 filas totales), parcial (4 XLSX, 2 C.P. faltantes): aprobados.
+- Shiny 1.10.1 + Chromium 158 local: redirección automática desde la raíz, inicialización WebAssembly, detección, generación, descarga de ZIP, inspección de Excel y pilares, repetición sin duplicar histórico y caso parcial: aprobados.
+- Durante la prueba completa y parcial conectada no se observó ninguna solicitud HTTP después de preparar el motor. Se sirvieron los archivos del runtime desde la misma aplicación.
+- Volumen: ensayo de WebAssembly en Node con 98,000 registros sintéticos históricos, 6 nuevas entrevistas y 5 XLSX de salida. 98,006 registros totales; ~55 segundos en el entorno de desarrollo. No es una garantía de tiempo para equipos o históricos reales.
+- Se conservó la salida local exclusivamente XLSX. No se descargó validacion.json.
+- Pendiente publicar en la URL operativa existente de Posit y confirmar la revisión. No se ha subido código ni bases reales a GitHub desde este entorno.
+- **Prueba de volumen en Chromium conectado (Shiny + Web Worker):** 98,000 filas históricas sintéticas + 6 entrevistas nuevas; 98,006 filas en total. Los cinco XLSX del ZIP se verificaron; 55.4 segundos en la máquina de desarrollo (4,983,374 bytes el ZIP). No se observaron solicitudes HTTP ni frames WebSocket enviados desde que el motor quedó listo hasta la descarga. Esta prueba mide una estructura sintética, no garantiza el rendimiento ni valida el contenido de libros reales.

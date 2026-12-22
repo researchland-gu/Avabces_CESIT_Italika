@@ -19,3 +19,15 @@ summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:14px}
 #cesit-root .btn{padding:10px 18px}
 #detalle p{overflow-wrap:anywhere}
 @media(max-width:700px){.metas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Controles de archivos en español, y panel de arranque oculto al terminar. */
+#cesit-root [hidden]{display:none!important}
+.file-native{position:absolute;width:1px!important;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap;opacity:0}
+.file-control{display:flex;flex-flow:row wrap;align-items:center;gap:9px}
+.elegir-excel{border:0;color:var(--text);background:var(--secondary);border-radius:7px;padding:9px 12px;cursor:pointer;font-size:13px;font-weight:650;flex-shrink:0}
+.elegir-excel:disabled{opacity:.55;cursor:not-allowed}
+.file-name{font-size:13px;color:var(--muted);overflow-wrap:anywhere;min-width:0;flex:1 1 120px}
+#progreso{appearance:none;background:var(--track);border:0;overflow:hidden}
+#progreso::-webkit-progress-bar{background:var(--track);border-radius:8px}
+#progreso::-webkit-progress-value{background:var(--green);border-radius:8px}
+#progreso::-moz-progress-bar{background:var(--green);border-radius:8px}
+#progreso:indeterminate{appearance:auto;accent-color:var(--green)}

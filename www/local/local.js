@@ -13,12 +13,14 @@
     id("detalle").replaceChildren(...lineas.map(texto => {const p=document.createElement("p");p.textContent=texto;return p;}));
   }
   function controles(){
-    const habilitado=listo&&id("confirmar").checked&&!ocupado;
-    roles.forEach(r=>id(r).disabled=!habilitado);
+    const habilitado=listo&&!ocupado;
+    roles.forEach(r=>{id(r).disabled=!habilitado;document.querySelector(`[data-elegir="${r}"]`).disabled=!habilitado;});
     metas.forEach(m=>m.disabled=!habilitado);
     id("detectar").disabled=id("generar").disabled=!habilitado||roles.some(r=>id(r).files.length!==1);
     id("preparar").disabled=!!worker;
-    id("confirmar").disabled=!listo||ocupado;
+    id("preparar").hidden=!!worker;
+    id("preparacion").hidden=listo;
+    id("motor_badge").textContent=listo?"MOTOR LOCAL LISTO":ocupado?"PREPARANDO MOTOR":"MOTOR NO INICIADO";
     id("descargar").disabled=!zip||ocupado;
   }
   function dibujar(r){
@@ -45,7 +47,7 @@
       st.className="report-state "+(generado?"ok":estado==="parcial"?"warn":"idle");
       fila.append(texto,st);return fila;
     }));
-    const lineas=[r?.mensaje||"Prepara el motor para iniciar la prueba."];
+    const lineas=[r?.mensaje||"Preparando motor de procesamiento."];
     if(["completado","parcial"].includes(estado)){
       lineas.push("Entrevistas acumuladas: "+r.entrevistas+" · Semanales: "+r.semanales);
       lineas.push("Dashboard: "+r.historicas+" anteriores + "+r.nuevas+" nuevas = "+r.total+" totales");
@@ -58,7 +60,7 @@
   function reset(message="Sesión limpiada. Prepara el motor para comenzar de nuevo."){
     clearTimeout(reloj);reloj=null;
     if(worker)worker.terminate();worker=null;listo=false;ocupado=false;
-    id("confirmar").checked=false;roles.forEach(r=>id(r).value="");metas.forEach(m=>m.value="");
+    roles.forEach(r=>{id(r).value="";document.querySelector(`[data-nombre="${r}"]`).textContent="Sin archivo";});metas.forEach(m=>m.value="");
     descartarZIP();id("estado_motor").textContent=message;
     dibujar({estado:"espera",mensaje:message});
   }
@@ -73,7 +75,7 @@
           if(!listo)id("estado_motor").textContent=m.texto;else textoDetalle([m.texto],"procesando");
         }else if(m.tipo==="listo"){
           clearTimeout(reloj);listo=true;ocupado=false;
-          id("estado_motor").textContent="Motor preparado · openpyxl "+m.version+". Puedes desconectar Internet antes de seleccionar los Excel; no recargues la página.";
+          id("estado_motor").textContent="Motor preparado · openpyxl "+m.version+". Selecciona las cinco bases para continuar.";
           controles();
         }else if(m.tipo==="fallo_inicio"){reset(m.texto);}
         else if(m.tipo==="resultado"){
@@ -89,7 +91,7 @@
     }catch(e){reset("No se pudo iniciar el motor local.");}
   }
   function lanzar(accion){
-    if(!listo||ocupado||!id("confirmar").checked)return;
+    if(!listo||ocupado)return;
     const archivos=roles.map(rol=>({rol,file:id(rol).files[0]}));
     if(archivos.some(a=>!a.file))return;
     const values={};
@@ -101,7 +103,7 @@
     descartarZIP();ocupado=true;
     dibujar({estado:"procesando",mensaje:"Preparando los archivos dentro de tu equipo…"});
     worker.postMessage({tipo:"procesar",accion,archivos,metas:values});
-    reloj=setTimeout(()=>reset("Se excedió el tiempo de 15 minutos. Usa el motor de escritorio para un corte de este tamaño."),900000);
+    reloj=setTimeout(()=>reset("Se excedió el tiempo de 15 minutos. El navegador canceló la ejecución; intenta con un equipo de mayor capacidad."),900000);
   }
   function cambio(){
     if(ocupado)return;descartarZIP();dibujar({estado:"espera",mensaje:"Entradas modificadas. Detecta o genera el corte de nuevo."});
@@ -109,17 +111,25 @@
   id("preparar").addEventListener("click",iniciar);
   id("detectar").addEventListener("click",()=>lanzar("detectar"));
   id("generar").addEventListener("click",()=>lanzar("generar"));
-  id("confirmar").addEventListener("change",()=>{if(!id("confirmar").checked){reset();}else controles();});
-  roles.forEach(r=>id(r).addEventListener("change",cambio));metas.forEach(m=>m.addEventListener("change",cambio));
-  id("limpiar").addEventListener("click",()=>reset());
+  roles.forEach(r=>{
+    document.querySelector(`[data-elegir="${r}"]`).addEventListener("click",()=>id(r).click());
+    id(r).addEventListener("change",()=>{
+      const nombre=document.querySelector(`[data-nombre="${r}"]`);
+      nombre.textContent=id(r).files[0]?.name||"Sin archivo";
+      nombre.title=nombre.textContent;
+      cambio();
+    });
+  });metas.forEach(m=>m.addEventListener("change",cambio));
+  id("limpiar").addEventListener("click",()=>{reset(); iniciar();});
   id("tema").addEventListener("click",()=>{const root=id("cesit-root");const light=root.dataset.theme==="light";root.dataset.theme=light?"dark":"light";id("tema").textContent=light?"Modo claro":"Modo oscuro";});
   id("descargar").addEventListener("click",()=>{
     if(!zip||!resultado?.corte)return;
-    const c=resultado.corte, d=new Date(), fecha=d.toISOString().replace(/[:.]/g,"-");
+    const c=resultado.corte, d=new Date(), pad=n=>String(n).padStart(2,"0"), fecha=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"_"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+"_"+String(d.getMilliseconds()).padStart(3,"0");
     if(urlBlob)URL.revokeObjectURL(urlBlob);urlBlob=URL.createObjectURL(zip);
     const a=document.createElement("a");a.href=urlBlob;a.download="Avances_CESIT_"+c.anio+"-"+String(c.mes).padStart(2,"0")+"_S"+c.semana+"_"+fecha+".zip";
     document.body.append(a);a.click();a.remove();
   });
   window.addEventListener("pagehide",()=>{if(worker)worker.terminate();descartarZIP();});
   dibujar(null);
+  iniciar();
 })();

@@ -67,7 +67,7 @@ def validar_archivos(entrada, nombres):
         size=ruta.stat().st_size
         tam+=size
         if size==0 or size>MAX_FILE or tam>MAX_TOTAL:
-            raise EntradaInvalida("Archivos fuera del límite de esta beta: 96 MiB por archivo y 200 MiB total.")
+            raise EntradaInvalida("Archivos fuera del límite de esta versión: 96 MiB por archivo y 200 MiB total.")
         try:
             with ZipFile(ruta) as z:
                 infos=z.infolist()
@@ -81,10 +81,10 @@ def validar_archivos(entrada, nombres):
                     if p.is_absolute() or ".." in p.parts or "\\" in i.filename or i.flag_bits & 1:
                         raise EntradaInvalida("Libro cifrado o estructura interna no admitida.")
                     if any(x in lower for x in ("vbaproject","xl/embeddings/","xl/externallinks/","xl/activex/","xl/macrosheets/")):
-                        raise EntradaInvalida("No se admiten macros, vínculos externos ni objetos incrustados en esta beta.")
+                        raise EntradaInvalida("No se admiten macros, vínculos externos ni objetos incrustados en esta versión.")
                     expandido+=i.file_size
                     if i.file_size>MAX_MEMBER or expandido>MAX_EXPANDED:
-                        raise EntradaInvalida("El tamaño descomprimido excede el límite de memoria de esta beta.")
+                        raise EntradaInvalida("El tamaño descomprimido excede el límite de memoria de esta versión.")
                     if lower.endswith((".xml",".rels")):
                         # Leer de forma incremental, sin extraer al sistema operativo.
                         with z.open(i) as stream:

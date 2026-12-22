@@ -1,0 +1,7 @@
+Pyodide 0.28.3 (Python 3.13.2, WebAssembly), no modificado.
+Distribución: https://cdn.jsdelivr.net/pyodide/v0.28.3/full/
+Código fuente correspondiente: https://github.com/pyodide/pyodide/tree/0.28.3
+Licencia: LICENSE-Pyodide (MPL 2.0).
+Python 3.13.2: https://github.com/python/cpython/tree/v3.13.2
+Licencia: LICENSE-CPython.
+SHA256SUMS.txt registra la huella de los archivos descargados. El manifiesto permite control de revisiones internas; no es una firma independiente.
