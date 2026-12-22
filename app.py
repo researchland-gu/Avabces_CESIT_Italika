@@ -50,7 +50,7 @@ app_ui = ui.page_fluid(
         ),
         ui.tags.main(
             ui.div(ui.div(ui.h2("Preparar corte"), ui.p("Demostración del proceso semanal", class_="section-sub")),
-                   ui.span("ENTORNO DEMO", class_="demo-badge"),
+                   ui.div(ui.tags.a("Procesamiento en este equipo (beta)", href="local/index.html", target="_blank", rel="noopener noreferrer", class_="theme-toggle"), ui.span("ENTORNO DEMO", class_="demo-badge"), style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"),
                    class_="section-title"),
             ui.div(
                 ui.span("Datos ficticios", class_="demo-label"),
@@ -229,4 +229,4 @@ def server(input, output, session):
         yield paquete
 
 
-app = App(app_ui, server)
+app = App(app_ui, server, static_assets=RAIZ / "www")

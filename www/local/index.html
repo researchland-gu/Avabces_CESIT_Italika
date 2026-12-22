@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; worker-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <title>Avances CESIT | Procesamiento local</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="local.css">
+  <script src="local.js" defer></script>
+</head>
+<body>
+<div id="cesit-root" data-theme="dark">
+  <header class="topbar">
+    <div class="header-inner">
+      <div class="brand"><span class="layer-mark" aria-hidden="true"></span><div class="brand-text"><h1>AVANCES CESIT</h1><p>Researchland | ITALIKA</p></div></div>
+      <div class="brand-actions"><button id="tema" type="button" class="theme-toggle">Modo claro</button><img src="../logo_rl.png" alt="Researchland" class="rl-logo"></div>
+    </div>
+  </header>
+  <main class="main-wrap">
+    <div class="section-title"><div><h2>Preparar corte en este equipo</h2><p class="section-sub">Fase 4 · Prueba de procesamiento local</p></div><a href="../" class="theme-toggle">Volver a demostración</a></div>
+    <div class="demo-banner" role="note"><span class="demo-label">BETA</span><span>La liga sigue siendo pública. El motor se descarga antes de seleccionar archivos; el cálculo y el ZIP se realizan en la memoria del navegador. No hay inicio de sesión ni carga al servidor. Prueba solo con bases ficticias hasta la aprobación de TI.</span></div>
+    <section class="panel" id="preparacion">
+      <h2>Preparar motor local</h2>
+      <p id="estado_motor" role="status">Pulsa Preparar motor. Necesitas Internet solo para descargar el motor y Python.</p>
+      <button id="preparar" type="button" class="btn btn-primary-cesit">Preparar motor</button>
+      <label class="acuerdo"><input id="confirmar" type="checkbox" disabled> He preparado el motor y confirmo que usaré datos ficticios durante esta validación.</label>
+    </section>
+    <div class="source-grid" id="inputs">
+      <div class="source-card archivo"><span class="source-icon folder"></span><div class="source-copy"><label for="estatus">BDD con estatus</label><input id="estatus" type="file" accept=".xlsx" disabled></div></div>
+      <div class="source-card archivo"><span class="source-icon folder"></span><div class="source-copy"><label for="entrevistas">BDD de entrevistas</label><input id="entrevistas" type="file" accept=".xlsx" disabled></div></div>
+      <div class="source-card archivo"><span class="source-icon folder"></span><div class="source-copy"><label for="codificacion">COD BDD IPN</label><input id="codificacion" type="file" accept=".xlsx" disabled></div></div>
+      <div class="source-card archivo"><span class="source-icon folder"></span><div class="source-copy"><label for="dashboard">Consolidado Dashboard histórico</label><input id="dashboard" type="file" accept=".xlsx" disabled></div></div>
+      <div class="source-card archivo"><span class="source-icon folder"></span><div class="source-copy"><label for="clientes">Base de clientes (C.P.)</label><input id="clientes" type="file" accept=".xlsx" disabled></div></div>
+      <div class="source-card"><span class="source-icon download"></span><div class="source-copy"><h3>Resultados</h3><p class="source-detail">Descarga local · ZIP con Excel</p><span class="source-note">96 MiB por archivo · 200 MiB total</span></div></div>
+    </div>
+    <section class="panel period-panel">
+      <div class="period-head"><h2 id="periodo">Periodo del corte</h2><span id="rotulo" class="status-pill idle">Sin detectar</span></div>
+      <div class="metrics"><div class="metric"><span class="metric-label">Ola</span><strong id="ola" class="metric-value">—</strong></div><div class="metric"><span class="metric-label">Semana</span><strong id="semana" class="metric-value">—</strong></div><div class="metric"><span class="metric-label">Entrevistas</span><strong id="conteo" class="metric-value">—</strong></div></div>
+      <details><summary>Metas mensuales (opcional)</summary><p class="source-note">Si se dejan vacías, el reporte no inventará metas. Si capturas una, completa las cuatro.</p><div class="metas"><label>ITALIKA<input data-marca="ITALIKA" type="number" min="0" max="1048575" step="1" disabled></label><label>HERO<input data-marca="HERO" type="number" min="0" max="1048575" step="1" disabled></label><label>BENELLI<input data-marca="BENELLI" type="number" min="0" max="1048575" step="1" disabled></label><label>MORBIDELLI<input data-marca="MORBIDELLI" type="number" min="0" max="1048575" step="1" disabled></label></div></details>
+      <div class="button-row"><button id="detectar" type="button" class="btn btn-secondary-cesit" disabled>Detectar corte</button><button id="generar" type="button" class="btn btn-primary-cesit" disabled>Generar corte completo</button></div>
+    </section>
+    <div class="progress-wrap"><div class="progress-label" id="progress-label"><span id="progreso_texto">En espera</span><strong id="porcentaje">0%</strong></div><progress max="100" value="0" id="progreso" aria-label="Progreso de reportes"></progress></div>
+    <div class="lower-grid">
+      <section class="panel details-panel"><h2>Ejecución</h2><div id="detalle" class="execution-box" aria-live="polite"><p>Prepara el motor para iniciar la prueba.</p></div><button id="limpiar" class="btn btn-secondary-cesit" type="button">Limpiar sesión / cancelar</button></section>
+      <section class="panel reports-panel"><div class="report-heading"><h2>Reportes</h2><span id="cantidad" class="report-count">0 de 5</span></div><div id="lista" class="reports-list"></div><button id="descargar" type="button" class="btn btn-download-cesit" disabled>Descargar resultados ZIP</button></section>
+    </div>
+  </main>
+  <footer class="footer">by Noel Guerrero</footer>
+</div>
+</body>
+</html>

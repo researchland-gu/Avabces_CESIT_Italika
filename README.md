@@ -1,108 +1,41 @@
-# Avances CESIT Web — Demo 1.8.2
-Researchland | ITALIKA · by Noel Guerrero
+# Avances CESIT — Fase 4, beta local en navegador
+**Researchland | ITALIKA — by Noel Guerrero**
 
-Demostración pública de la interfaz de Avances CESIT en Shiny para Python.
-Todos los archivos de trabajo se generan desde cero con datos ficticios.
-**No admite archivos de usuarios, rutas locales, credenciales, datos reales,
-ni envíos al portal. No es una versión de producción.**
+## Alcance
+Misma aplicación pública Shiny para Python (Posit Connect Cloud Free), con su flujo de demostración sin cambios. El botón **Procesamiento en este equipo (beta)** abre una página estática separada, con controles HTML nativos para cinco archivos. No usa `ui.input_file`, no hay un endpoint de carga de libros, no envía archivos ni respuestas a Shiny. El motor original de v1.8.2 se ejecuta dentro de un Web Worker con Pyodide 0.28.3 (Python en WebAssembly), openpyxl 3.1.5 y et_xmlfile 2.0.0. Se utiliza memoria virtual MEMFS; no se utiliza almacenamiento persistente del navegador.
 
-## Publicar mediante GitHub y Posit Connect Cloud
+**No es un sitio privado ni dispone de autenticación.** Free no permite desactivar el acceso público y el código es público; sirve únicamente para validar el procesamiento local con información ficticia. No utilices datos reales hasta verificar el funcionamiento de la versión desplegada, la ausencia de tráfico de archivos (con TI) y la autorización corporativa. No se modifica la liga ni se contrata ningún servicio. No se realizan envíos reales. No subir archivos reales o configuraciones privadas al repositorio.
 
-### 1. GitHub
-Verifica antes de publicar que tienes permiso de tu organización para distribuir
-el código, la estructura y el logo. No subas bases reales, históricos, reportes,
-credenciales, instalación de Windows, ejecutables ni .venv. Este paquete contiene
-solo fuente de la demo y el logo proporcionado para la interfaz. Los nombres,
-fechas, metas, entrevistas y centros usados como datos de ejemplo son ficticios.
+## Actualizar la misma liga (GitHub / Posit)
+1. Descomprime este paquete. Verifica que sus archivos estén dentro de la carpeta del proyecto.
+2. En el repositorio que alimenta tu Posit, conserva la rama `main`. Usa **Add file → Upload files**. Arrastra el **contenido** del directorio de este paquete, no el ZIP ni el directorio exterior. Conserva las subcarpetas. Se actualizará `app.py`; el nuevo directorio `www/local` contiene la página, sus scripts y `motor_local.zip` (paquete de código y dependencias, indispensable; no se descomprime). El motor incluye el adaptador nuevo y la plantilla pública de demostración, no metas reales anteriores.
+3. Revisa los archivos antes del commit y escribe `Fase 4 - beta de procesamiento en navegador`. Asegúrate de que `www/local/motor_local.zip` sí se encuentre en GitHub (exceptuado en .gitignore). No agregues las bases ficticias o reales al repositorio.
+4. En Posit Connect Cloud abre **la aplicación existente**, no crees una nueva. Desde la administración, revisa la fuente/versión y publica de nuevo desde la última revisión de main. Mantén Shiny, `app.py`, Python 3.13 y requirements.txt. Si usas publicación automática al hacer push, espera al despliegue. Confirma el enlace de acceso de la aplicación existente.
+5. Abre la misma liga y verifica que la demo continúe funcionando. Pulsa **Procesamiento en este equipo (beta)**.
 
-Extrae el ZIP. Si tu repositorio ya tiene otros proyectos, conserva el directorio
-`Avances_CESIT_Connect_Demo` como subcarpeta para no sustituir archivos previos.
-En GitHub: **Add file > Upload files**; arrastra el directorio completo (no el ZIP),
-revisa la lista y pulsa **Commit changes**. Si el repositorio está vacío, también
-puedes subir su contenido directamente a la raíz. Comprueba que quedaron
-`app.py`, `requirements.txt`, `motor/`, `www/` y los demás módulos.
+## Prueba del nuevo modo
+- En Chrome/Edge actualizado, pulsa **Preparar motor**. Este paso descarga el runtime público Pyodide de una URL CDN versionada y el paquete local del repositorio. No se habilita la selección de archivos hasta que inicializa.
+- Una vez preparado, puedes **desconectar la red o poner el navegador sin conexión** antes de seleccionar Excel; no cierres ni recargues esa pestaña. Es una forma adicional de verificar que la operación no necesita servidor. Si la conexión se restablece, la aplicación no debe efectuar solicitudes de archivos.
+- Confirma la prueba ficticia, selecciona cinco Excel conservando los nombres originales (estatus, entrevistas, codificación, consolidado Dashboard anterior y base de clientes).
+- Para crear los ejemplos en PyCharm: `python -m pip install openpyxl==3.1.5`, después `python generar_bases_prueba.py` (crea datos_demo_local). Para la excepción: `python generar_bases_prueba.py --salida datos_demo_sin_cp --sin-cp`. Usa carpetas nuevas; no sobrescribe las anteriores.
+- Pulsa Detectar corte; debe mostrar marzo 2030, ola 999, semana 1.
+- Opcional: captura las cuatro metas mensuales (todas o ninguna; para demo, 20, 5, 3, 2). Si se dejan vacías, las celdas de metas quedan en blanco. No se aplican metas antiguas implícitamente.
+- Genera el corte. Esperado completo: 6 entrevistas, 2 históricas + 6 nuevas = 8, 5 archivos; Mapa con 6 CP válidos. Esperado sin CP: 4 de 5, Mapa no generado, 2 entrevistas sin CP.
+- Descarga ZIP. Su nombre tiene fecha/hora y periodo; descarga local del navegador, sin enviar a Posit. El ZIP contiene solo XLSX, no validacion.json. La codificada sigue como vista previa. Conserva cortes y archivos originales; el navegador decide la carpeta de descarga y posibles nombres repetidos.
+- Limpiar sesión/cancelar termina el worker, libera sus archivos virtuales y descarta selección/resultados. Cerrar la pestaña también termina la sesión. Una descarga ya guardada no se elimina; el navegador/OS puede utilizar memoria virtual, caché o mecanismos de recuperación, por lo que no se promete borrado seguro.
 
-Alternativa mediante Git local, para un repositorio que ya existe:
-clona el repositorio en una carpeta nueva y copia allí el directorio extraído.
-Desde la raíz del repositorio:
+## Pruebas y limitaciones
+- Ejecutar `python -m unittest discover -s tests -v` con openpyxl instalado. 19 pruebas aprobadas en CPython local; el entorno de desarrollo no tiene runtime Pyodide disponible ni acceso a su CDN, por lo que la nueva ruta aún **no está probada en WebAssembly ni desplegada**.
+- La página no contiene formulario de envío ni llamadas de red de su propio script. CSP bloquea el tráfico directo de la página y formularios. El worker necesita la red durante el arranque, luego bloquea APIs de red comunes. Esto no equivale a una auditoría de ciberseguridad ni garantiza la integridad de scripts de terceros. La revisión de TI, la prueba desconectada y la inspección del tráfico son necesarias; se recomienda runtime autoalojado y aprobado en producción.
+- Límite beta: 96 MiB por libro, 200 MiB en total, 1 GiB descomprimido agregado y 512 MiB por componente XML/ZIP. Son límites conservadores y no garantizan que el proceso termine: depende de RAM, navegador y forma de los archivos. Consolidado histórico de ~98 mil filas, velocidad, memoria y cortes con archivos reales requieren prueba representativa con datos sintéticos de tamaño similar.
+- Solo XLSX, sin cifrado, macros, ActiveX, objetos embebidos, vínculos externos o declaraciones XML DTD/ENTITY. Si alguno de los libros corporativos contiene estos componentes, se recomienda usar copia aprobada sin ellos o mantener el motor escritorio. No modifica los archivos originales.
+- El motor conserva validaciones FUNICO, selección por semana en nombre, actualización solo filas nuevas, códigos postales primera coincidencia, formatos, y mes actual de Mapa. El usuario debe seleccionar el consolidado correcto; el motor valida que no sea posterior al corte.
+- No cuentas, roles, auditoría central, almacenamiento histórico central, ni control de accesos: requieren infraestructura privada autorizada. Con Free no se recomienda enviar datos al backend, ni poner contraseñas simuladas que solo oculten la interfaz.
+- Las dependencias vendorizadas en el paquete de código público incluyen sus licencias. El runtime externo está fijado a 0.28.3; revisar sus actualizaciones según política corporativa. No subir datos reales a GitHub.
 
-```powershell
-git status --short
-git add -- Avances_CESIT_Connect_Demo
-git diff --cached --stat
-git commit -m "Agregar demostracion Avances CESIT Web"
-git push origin HEAD
-```
-
-No uses force push. Confirma la rama en GitHub tras publicar. El plan Free de
-Connect Cloud requiere **repositorio público** y la aplicación desplegada también
-es pública. Si tu organización no autoriza publicar el fuente y el logo,
-no cambies la visibilidad: necesitarás un plan apropiado o un alojamiento privado.
-
-### 2. Connect Cloud
-1. Entra a https://connect.posit.cloud e inicia sesión.
-2. Selecciona **Publish**. La primera vez, autoriza la aplicación GitHub de Posit
-   exclusivamente para el repositorio que quieres publicar.
-3. Framework: **Shiny (Python)**.
-4. Repository: el enlace de tu repo GitHub público.
-5. Branch: `main` (o la rama a la que hayas subido el proyecto).
-6. Primary file: `Avances_CESIT_Connect_Demo/app.py` si subiste la carpeta
-   completa, o `app.py` si subiste los archivos a la raíz.
-7. Python: **3.13** (también se espera compatibilidad con 3.12; motor probado
-   con 3.12.16). El archivo requirements.txt está junto al entrypoint.
-8. Para la primera prueba, puedes desactivar **Automatically publish on push**
-   y actualizar manualmente.
-9. Haz clic en **Publish** y revisa el registro de construcción. Cuando termine,
-   abre el enlace de la aplicación publicado por Posit.
-
-Referencia oficial:
-https://docs.posit.co/connect-cloud/how-to/python/shiny-python.html
-https://docs.posit.co/connect-cloud/user/share/index.html
-
-### 3. Validar la aplicación
-- Abre la URL pública; confirma el encabezado, el logo, tema oscuro y la
-  advertencia de datos ficticios.
-- Pulsa Detectar corte: marzo 2030, ola 999, semana 1.
-- Selecciona "Corte completo (5 reportes)" y Generar corte completo.
-- Debe indicar 6 entrevistas, 5/5 reportes, 2 históricos + 6 nuevos = 8
-  registros de Dashboard y 6 entrevistas con C.P. válido.
-- Descarga el ZIP: contiene 5 Excel, sin validacion.json.
-- Selecciona "Códigos postales faltantes (4 reportes)" y vuelve a generar.
-  Debe indicar parcial, progreso 80% y descargar los otros cuatro Excel.
-- Prueba modo claro y el regreso al modo oscuro.
-- No hay campos de subida de archivos, almacenamiento de datos de cliente
-  ni carpeta de resultados persistente en el servidor.
-
-## Ejecutar localmente en PyCharm (opcional)
-Con Python 3.13 y tu entorno virtual activo, abre la carpeta del proyecto:
-
-```powershell
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-python -m shiny run --reload --port 8000 app.py
-```
-
-Abre http://localhost:8000 cuando la terminal indique arranque correcto.
-Las pruebas del motor funcionan con openpyxl instalado, sin necesitar Shiny.
-
-## Arquitectura
-- app.py: interfaz Shiny, estilo y estado reactivo por sesión.
-- servicio.py: detección y ejecución de la demo en un subprocess aislado.
-- demo.py: genera cinco entradas ficticias en un directorio temporal.
-- motor/: seis archivos de Python/encabezados del motor validado v1.8.2
-  sin cambios; configuraciones de ejemplo sustituyen metas/fechas/controles
-  de producción.
-- www/: estilo local y logo proporcionado.
-- tests/: pruebas automatizadas.
-
-No se incluyen archivos .xlsx; se crean en tiempo de ejecución. Los archivos
-temporales se eliminan al terminar cada ejecución. El pequeño ZIP generado
-vive en el estado de la sesión, no en el repositorio. Un nuevo corte de ejemplo
-no altera el consolidado de ningún usuario.
-
-## Alcance y limitaciones
-Este proyecto es solo para visualización pública. La versión de producción
-requiere publicación privada autorizada, revisión de seguridad y privacidad,
-evaluación de memoria y tamaño de archivo y un mecanismo de almacenamiento
-apropiado. No debe habilitarse carga de archivos reales en la demo Free.
-No hay agente de IA conectado ni envío automático de correos.
+## Pruebas manuales pendientes
+1. Confirmar inicio del motor en Posit (sin selección de archivos).
+2. Desconectar red y ejecutar ambos casos ficticios; verificar los XLSX, no solo mensajes.
+3. En una prueba conectada con datos ficticios, en DevTools → Network, inspeccionar Fetch/XHR, WS y demás solicitudes desde el arranque hasta el ZIP; no debe haber cargas con contenido de libros.
+4. Probar 4 cortes acumulados y transición mensual con consolidado grande sintético; medir tiempo, RAM y verificar duplicados.
+5. Aprobación de TI y de responsables de datos antes de habilitar cualquier proceso real.

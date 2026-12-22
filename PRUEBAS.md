@@ -1,26 +1,10 @@
-# Pruebas de la demo
-
-Entorno Linux, Python 3.12.16 y openpyxl 3.1.5.
-Resultado: **9 pruebas de servicio/motor aprobadas**.
-
-- Detección del corte ficticio 2030-03, ola 999, semana 1.
-- Cinco reportes, seis entrevistas, dos filas previas y ocho filas finales.
-- Caso parcial: cuatro reportes y dos entrevistas sin C.P.
-- ZIP de resultado: únicamente los Excel generados, no JSON ni bases de entrada.
-- Pilar_2: ≤249, 250–299, ≥300, HUNK/Hunk y vacío.
-- Conservación de las dos filas anteriores, sin duplicados.
-- Mapa de 13 columnas, una sola fila de encabezados, seis registros y
-  primera coincidencia válida del C.P.
-- Formato en Reporte General y Hoja1, con celdas combinadas y autofiltro.
-- Ejecuciones repetidas, independientes de otras sesiones.
-- Ausencia de controles de subida de archivos.
-
-Los seis archivos del motor de Python y encabezados se compararon con el
-ZIP v1.8.2 original. Se creó una configuración de demostración sin conteos,
-metas ni rutas de archivos reales. No se distribuye ninguna base real.
-
-**Pendiente:** Shiny no pudo instalarse en este entorno de prueba.
-Se comprobó la sintaxis de app.py y se utilizaron las APIs documentadas
-de Shiny; todavía no se ha ejecutado la interfaz en un servidor Shiny ni
-publicado en GitHub/Connect Cloud. Valida los pasos de README.md tras el
-despliegue. Las nueve pruebas no certifican el funcionamiento visual.
+# Fase 4: registro de pruebas
+19 pruebas unitarias/integración aprobadas en Python local (9 de la demo y 10 del adaptador).
+- Detección automática por nombre/hoja.
+- 5 documentos, formatos, Pilar_2, FUNICO sin duplicados en histórico de ejemplo.
+- 4 documentos, omisión Mapa al faltar 2 CP.
+- ZIP exclusivamente XLSX; no sobrescritura en destino existente; metas opcionales.
+- Archivos con rol o ruta incorrecta, estructura XLSX falsa y XML DTD rechazados.
+- Consolidado posterior rechazado.
+- UI estática sin formularios ni fetch; comprobaciones sintácticas de scripts JS.
+Pendiente: creación del worker en el dominio Posit, descarga e inicialización del runtime Pyodide, memoria/rendimiento en navegador, descarga Blob y prueba sin red; no usar información real.
