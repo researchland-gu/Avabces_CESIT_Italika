@@ -7,7 +7,7 @@ import json
 import re
 from zipfile import ZipFile, ZIP_STORED, BadZipFile
 from main import configurar_corte_automatico
-from dashboard import procesar_dashboard, detectar_consolidado, periodo_consolidado
+from dashboard import procesar_dashboard, detectar_consolidado, periodo_consolidado, detectar_base_clientes
 
 MOTOR = Path(__file__).resolve().parent
 REPORTES = ("BDD CESIT Acumulada", "Carga Portal ITALIKA", "BDD CESIT Codificada",
@@ -48,16 +48,25 @@ def nombre_valido(nombre):
 def normalizar(nombre):
     return " ".join(re.sub(r"[_-]+", " ", Path(nombre).stem.casefold()).split())
 
-def validar_archivos(entrada, nombres):
+def validar_archivos(entrada, nombres, *, prevalidado=False):
     if not isinstance(nombres,dict) or set(nombres)!=set(ROLES):
         raise EntradaInvalida("Selecciona las cinco bases requeridas.")
+    for rol,prefijo in ROLES.items():
+        n=nombre_valido(nombres[rol]); normal=normalizar(n)
+        if not (normal==prefijo or normal.startswith(prefijo+" ")) or (rol=="dashboard" and "formulado" in normal):
+            raise EntradaInvalida(f"Archivo de {rol}: revisa el prefijo del nombre, conserva mes, ola y semana.")
+    if not prevalidado:
+        return validar_libros(entrada, list(nombres.values()))
+
+def validar_libros(entrada, nombres):
+    """Valida todos los candidatos antes de que openpyxl lea el contenido."""
+    if not nombres or len(nombres)>250:
+        raise EntradaInvalida("Selecciona una carpeta con hasta 250 candidatos XLSX.")
     usados=set()
     tam=0
     expandido=0
-    for rol,prefijo in ROLES.items():
-        n=nombre_valido(nombres[rol]); normal=normalizar(n)
-        if not normal.startswith(prefijo+" ") or (rol=="dashboard" and "formulado" in normal):
-            raise EntradaInvalida(f"Archivo de {rol}: revisa el prefijo del nombre, conserva mes, ola y semana.")
+    for nombre in nombres:
+        n=nombre_valido(nombre)
         if n.casefold() in usados:
             raise EntradaInvalida("No reutilices el mismo archivo en dos campos.")
         usados.add(n.casefold())
@@ -108,9 +117,9 @@ def valores_metas(metas):
         raise EntradaInvalida("Completa las cuatro metas con enteros válidos, o déjalas todas vacías.")
     return metas
 
-def detectar(entrada, nombres):
+def detectar(entrada, nombres, *, prevalidado=False):
     entrada=Path(entrada)
-    validar_archivos(entrada,nombres)
+    validar_archivos(entrada,nombres,prevalidado=prevalidado)
     opciones=json.loads((MOTOR/"config.automatico.json").read_text(encoding="utf-8"))
     d={}
     cfg=configurar_corte_automatico(opciones,MOTOR,d,entrada)
@@ -122,6 +131,35 @@ def detectar(entrada, nombres):
         raise EntradaInvalida("Usa el consolidado histórico definitivo de un periodo igual o anterior, con mes, año y semana en su nombre.")
     return {"estado":"detectado","corte":corte,"insumos":5,"mensaje":"Corte detectado. Las validaciones completas se ejecutan al generar."}
 
+def procesar_carpeta(entrada, salida, accion, metas=None):
+    """Selecciona el corte más reciente compatible usando el motor original.
+
+    El worker solo monta candidatos con prefijo conocido. Las selecciones
+    manuales de histórico o catálogo sustituyen los candidatos de ese rol.
+    """
+    entrada=Path(entrada)
+    candidatos=[p.name for p in entrada.iterdir() if p.is_file()]
+    validar_libros(entrada,candidatos)
+    opciones=json.loads((MOTOR/"config.automatico.json").read_text(encoding="utf-8"))
+    d={}
+    cfg=configurar_corte_automatico(opciones,MOTOR,d,entrada)
+    corte=cfg["corte"]
+    nombres={rol:d["insumos_detectados"][rol]["archivo"] for rol in ("estatus","entrevistas","codificacion")}
+    try:
+        nombres["dashboard"]=detectar_consolidado(entrada,corte).name
+        nombres["clientes"]=detectar_base_clientes(entrada).name
+    except Exception as exc:
+        mensaje=str(exc).replace("--consolidado","la tarjeta Consolidado Dashboard").replace("--base-clientes","la tarjeta Base de clientes")
+        raise EntradaInvalida(mensaje) from exc
+    if accion=="detectar":
+        r=detectar(entrada,nombres,prevalidado=True)
+    elif accion=="generar":
+        r=generar(entrada,salida,nombres,metas,prevalidado=True)
+    else:
+        raise EntradaInvalida("Acción no válida.")
+    r["archivos_seleccionados"]=nombres
+    return r
+
 def etiqueta(nombre):
     n=nombre.casefold()
     if n.startswith("bdd cesit acumulada"): return REPORTES[0]
@@ -131,9 +169,9 @@ def etiqueta(nombre):
     if n.startswith("mapa italika"): return REPORTES[4]
     raise EntradaInvalida("Nombre de reporte inesperado.")
 
-def generar(entrada, salida, nombres, metas=None):
+def generar(entrada, salida, nombres, metas=None, *, prevalidado=False):
     entrada, salida=Path(entrada),Path(salida)
-    pre=detectar(entrada,nombres)
+    pre=detectar(entrada,nombres,prevalidado=prevalidado)
     corte=pre["corte"]
     metas=valores_metas(metas)
     config=MOTOR/"config.automatico.json"

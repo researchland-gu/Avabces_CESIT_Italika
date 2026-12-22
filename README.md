@@ -1,4 +1,4 @@
-# AVANCES CESIT — Operación web
+# AVANCES CESIT — Operación web v2 (cuatro tarjetas)
 Researchland | ITALIKA — by Noel Guerrero
 
 ## Alcance de esta entrega
@@ -11,26 +11,28 @@ La interfaz separada no incluye Shiny JS, formularios de envío, telemetría o h
 ## Actualización del contenido existente — no crear otra liga
 1. Descarga y descomprime el ZIP de la aplicación.
 2. Abre el repositorio existente de GitHub. En la rama **main**, selecciona **Add file → Upload files**.
-3. Arrastra el **contenido interior** de la carpeta `Avances_CESIT_Operacion_Web` (no el ZIP exterior), conservando estructura y sobrescribiendo las versiones anteriores.
+3. Arrastra el **contenido interior** de la carpeta `Avances_CESIT_Operacion_Web_v2` (no el ZIP exterior), conservando estructura y sobrescribiendo las versiones anteriores.
 4. Comprueba que se cargaron `app.py`, `requirements.txt`, `motor/`, `www/` y especialmente ambos ZIP **internos**: `www/local/motor_local.zip` y `www/local/runtime/python_stdlib.zip`, además de `www/local/runtime/pyodide.asm.wasm`. No descomprimas esos archivos internos. Cada archivo es menor de 25 MB.
 5. Haz **Commit changes**, mensaje sugerido: `Avances CESIT - operacion web local`. Los archivos antiguos de la demo en GitHub no son usados por la nueva aplicación y pueden quedarse sin afectar su ejecución. No agregues bases reales al repositorio.
 6. En la administración de la **misma aplicación** de Posit Connect Cloud, pulsa **Republish**. Mantén Shiny, repositorio existente, main, archivo app.py, Python 3.13. No cambies la URL, plan ni visibilidad.
-7. Abre la liga que compartes con los operadores. Debe aparecer directamente «Preparar corte en este equipo». El motor se inicializa solo; selecciona Excel cuando indique MOTOR LOCAL LISTO. Si no se carga, revisa el despliegue y que los archivos del runtime estén presentes, no trabajes con una versión incompleta.
+7. Abre la liga que compartes con los operadores. Debe aparecer directamente «Preparar corte» con las cuatro tarjetas originales. El motor se inicializa solo y habilita las tarjetas cuando está preparado. Si no se carga, revisa el despliegue y que los archivos del runtime estén presentes, no trabajes con una versión incompleta.
 
 ## Operación semanal
-- Selecciona una BDD con estatus, BDD de entrevistas, COD BDD IPN, consolidado Dashboard histórico, y base de clientes con BASE ACTUALIZADA. Conserva los nombres originales; no uses el consolidado formulado ni uno posterior.
+- En **Carpeta de bases**, selecciona la carpeta que contiene las tres bases originales (BDD con estatus, BDD de entrevistas, COD BDD IPN). Se selecciona el corte completo más reciente; no se procesa una semana anterior si la más reciente está incompleta.
+- Si el Consolidado Dashboard y la Base de clientes están allí, se detectan automáticamente. En caso contrario, usa sus dos tarjetas individuales. Una selección manual tiene prioridad sobre los candidatos de su tipo en la carpeta; cambiar la carpeta reinicia las selecciones manuales anteriores para no mezclar cortes. Se ignoran las subcarpetas y los nombres sin prefijos reconocidos. Si existen varias alternativas ambiguas, selecciona el archivo definitivo. No uses el consolidado formulado ni uno posterior.
+- En **Resultados**, elige una carpeta de escritura. En Chrome/Edge, autoriza el acceso y el generador guardará automáticamente los cinco Excel (o cuatro en un corte parcial) en una subcarpeta única dentro de esa carpeta. Nunca sustituye archivos de otros cortes. Si no se selecciona carpeta, el selector está bloqueado o falla la escritura, utiliza Descargar resultados ZIP.
 - Las tres bases se identifican por mes, ola, semana en el nombre, y año conforme a nombre/fechacap. El corte es acumulado; si el consolidado contiene FUNICO del mes que faltan en el acumulado, el motor detiene la generación.
 - Pulsa **Detectar corte** para ver el periodo (opcional); **Generar corte completo** hace la validación y detecta nuevamente.
 - Captura las metas mensuales ITALIKA, HERO, BENELLI y MORBIDELLI si quieres que aparezcan en Reporte General. Las cuatro o ninguna; si quedan vacías, no se inventan metas. La herramienta no almacena metas en el servidor.
-- Descarga el ZIP (incluye únicamente los Excel). Conserva el nombre con fecha y hora para distinguir ejecuciones. El navegador gestiona la carpeta de descarga; respeta los cortes anteriores. El histórico original no se modifica ni se sustituye automáticamente. **Usa el nuevo Consolidado Dashboard del corte anterior siguiente semana**.
+- Los resultados pueden guardarse directamente como Excel en la carpeta seleccionada o como ZIP descargable (incluye únicamente los Excel). Conserva el nombre con fecha y hora para distinguir ejecuciones. El navegador controla los permisos de escritura y la carpeta de descarga; respeta los cortes anteriores. El histórico original no se modifica ni se sustituye automáticamente. **Usa el nuevo Consolidado Dashboard del corte anterior siguiente semana**.
 - Si falta C.P., no se genera Mapa ITALIKA, quedan cuatro reportes y se indica el motivo. Los cruces de C.P. conservan primera coincidencia tipo BUSCARV. Pilar_2 conserva las filas históricas y clasifica solo filas nuevas.
 - La BDD codificada es vista previa; Carga Portal se genera como archivo; **no hay envíos reales ni se carga ningún portal externo**.
 - Cerrar la pestaña o Limpiar/cancelar termina el worker; los resultados descargados permanecen en tu equipo.
 
 ## Restricciones técnicas
 - Solo XLSX no cifrados ni macros. Por protección y compatibilidad no admite objetos incrustados, ActiveX, vínculos externos o XML DTD/ENTITY. Si un Excel corporativo los contiene, utiliza una copia autorizada que no tenga esos componentes o conserva el motor de escritorio.
-- Límites conservadores: 96 MiB por libro, 200 MiB comprimidos en total, 1 GiB agregado descomprimido y 512 MiB por parte. La duración depende de RAM, estructura y navegador. Recomendado Chrome/Edge actualizado en equipo corporativo.
+- Límites conservadores: hasta 250 candidatos reconocidos, 96 MiB por libro, 200 MiB comprimidos en total, 1 GiB agregado descomprimido y 512 MiB por parte. Si hay demasiadas semanas o históricos grandes en la carpeta, selecciona una carpeta con los archivos necesarios. La duración depende de RAM, estructura y navegador. Recomendado Chrome/Edge actualizado en equipo corporativo.
 - Cálculo ejecutado dentro del navegador; la primera carga descarga unos 12 MiB de código público desde la propia liga. Al preparar no se leen archivos del usuario.
 - No hay cuentas ni almacenamiento central, ni programación automática fuera de una sesión abierta. Esas funciones requieren infraestructura autorizada. El plan Free no hace privada la liga.
-- Se verificaron la aplicación y descargas en Chromium local mediante Shiny 1.10.1; falta republicar y revisar la URL real de Posit. La prueba de volumen con histórico sintético no sustituye una comprobación de los libros reales de la organización.
+- Se verificaron la aplicación y descargas en Chromium local mediante Shiny 1.10.1; se verificó la nueva selección de carpeta, la extracción de los Excel y escritura mediante FileSystemDirectoryHandle en Chromium local en la versión v2. La selección nativa del directorio de escritura puede variar según navegador y política de seguridad; en las pruebas se usó un directorio OPFS para simular el permiso, y falta confirmar el diálogo real en Posit. Falta republicar y revisar la URL real de Posit. La prueba de volumen con histórico sintético no sustituye una comprobación de los libros reales de la organización.
 - Las dependencias y procedencia del runtime están en `www/local/runtime/`; el paquete del motor incluye las licencias de openpyxl y et_xmlfile.

@@ -10,3 +10,11 @@ No se incorpora una modalidad de prueba en la interfaz operativa. Para validar e
 - Se conservó la salida local exclusivamente XLSX. No se descargó validacion.json.
 - Pendiente publicar en la URL operativa existente de Posit y confirmar la revisión. No se ha subido código ni bases reales a GitHub desde este entorno.
 - **Prueba de volumen en Chromium conectado (Shiny + Web Worker):** 98,000 filas históricas sintéticas + 6 entrevistas nuevas; 98,006 filas en total. Los cinco XLSX del ZIP se verificaron; 55.4 segundos en la máquina de desarrollo (4,983,374 bytes el ZIP). No se observaron solicitudes HTTP ni frames WebSocket enviados desde que el motor quedó listo hasta la descarga. Esta prueba mide una estructura sintética, no garantiza el rendimiento ni valida el contenido de libros reales.
+
+
+## Modificación v2
+- 19 pruebas de regresión en CPython aprobadas. Prueba adicional de selección de corte y rechazo de semana más reciente incompleta aprobada.
+- Browser Chromium + WebAssembly real: carpeta con las cinco bases, un histórico anterior, archivo no pertinente y subcarpeta: seleccionó automáticamente los cinco archivos correctos y no leyó subcarpetas. Se detectó y generó el corte completo.
+- Escritura de cinco XLSX en subcarpeta nueva con FileSystemDirectoryHandle real (directorio OPFS de Chromium utilizado para simular el permiso de selección de carpeta externa); también se descargó el ZIP. Caso de carpeta con tres bases y archivos manuales externos: resultado parcial de cuatro XLSX, conservó el corte previo.
+- No se observaron solicitudes HTTP durante la selección, detección, cálculo y escritura. Se verificó visualmente la interfaz de cuatro tarjetas sin aviso superior ni badge de motor.
+- El diálogo nativo de selección de resultados depende de navegador, permisos y política de empresa; no se probó el diálogo nativo en Posit. Sigue disponible ZIP en todos los casos. No se ha republicado aún.

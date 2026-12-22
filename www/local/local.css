@@ -31,3 +31,13 @@ summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:14px}
 #progreso::-webkit-progress-value{background:var(--green);border-radius:8px}
 #progreso::-moz-progress-bar{background:var(--green);border-radius:8px}
 #progreso:indeterminate{appearance:auto;accent-color:var(--green)}
+/* Cuatro tarjetas de carpeta con disposición y jerarquía de la app original. */
+#cesit-root .tarjeta-carpeta{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;text-align:left;width:100%;min-height:132px;color:var(--text);font-family:inherit;border-radius:15px;padding:18px 19px}
+#cesit-root .tarjeta-carpeta .source-icon{margin:0 0 4px}
+.nombre-tarjeta{display:block;font-size:17px;font-weight:700}
+.valor-tarjeta{display:block;color:var(--muted);font-size:15px;overflow-wrap:anywhere;max-width:100%;line-height:1.4}
+#cesit-root .tarjeta-carpeta:not(:disabled):hover{background:var(--secondary);border-color:#6d9adc}
+#cesit-root .tarjeta-carpeta:disabled{opacity:.6;cursor:wait}
+#cesit-root .tarjeta-carpeta:focus-visible{outline:2px solid #83afff;outline-offset:3px}
+.ayuda-carpetas{margin:-3px 2px 17px!important}
+@media(max-width:700px){#cesit-root .tarjeta-carpeta{min-height:106px;padding:14px}}

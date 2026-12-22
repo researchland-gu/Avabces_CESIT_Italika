@@ -8,6 +8,7 @@
   <title>Avances CESIT | Researchland</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="local.css">
+  <script src="carpetas.js" defer></script>
   <script src="local.js" defer></script>
 </head>
 <body>
@@ -19,21 +20,30 @@
     </div>
   </header>
   <main class="main-wrap">
-    <div class="section-title"><div><h2>Preparar corte en este equipo</h2><p class="section-sub">Procesamiento semanal de reportes</p></div><span class="demo-badge" id="motor_badge">PREPARANDO MOTOR</span></div>
-    <div class="demo-banner" role="note"><span class="demo-label">PROCESAMIENTO LOCAL</span><span>Selecciona las bases autorizadas. Los Excel y los resultados se procesan en tu navegador, sin cargar las bases a Posit ni a GitHub.</span></div>
+    <div class="section-title"><h2>Preparar corte</h2></div>
     <section class="panel" id="preparacion">
       <h2>Motor de procesamiento</h2>
       <p id="estado_motor" role="status">Cargando Python y el motor CESIT…</p>
       <button id="preparar" type="button" class="btn btn-primary-cesit">Reintentar preparar motor</button>
     </section>
     <div class="source-grid" id="inputs">
-      <div class="source-card archivo"><span class="source-icon folder"></span><div class="source-copy"><label for="estatus">BDD con estatus</label><input id="estatus" class="file-native" type="file" accept=".xlsx" tabindex="-1" disabled><div class="file-control"><button type="button" class="elegir-excel" data-elegir="estatus" disabled>Seleccionar Excel</button><span data-nombre="estatus" class="file-name">Sin archivo</span></div></div></div>
-      <div class="source-card archivo"><span class="source-icon folder"></span><div class="source-copy"><label for="entrevistas">BDD de entrevistas</label><input id="entrevistas" class="file-native" type="file" accept=".xlsx" tabindex="-1" disabled><div class="file-control"><button type="button" class="elegir-excel" data-elegir="entrevistas" disabled>Seleccionar Excel</button><span data-nombre="entrevistas" class="file-name">Sin archivo</span></div></div></div>
-      <div class="source-card archivo"><span class="source-icon folder"></span><div class="source-copy"><label for="codificacion">COD BDD IPN</label><input id="codificacion" class="file-native" type="file" accept=".xlsx" tabindex="-1" disabled><div class="file-control"><button type="button" class="elegir-excel" data-elegir="codificacion" disabled>Seleccionar Excel</button><span data-nombre="codificacion" class="file-name">Sin archivo</span></div></div></div>
-      <div class="source-card archivo"><span class="source-icon folder"></span><div class="source-copy"><label for="dashboard">Consolidado Dashboard histórico</label><input id="dashboard" class="file-native" type="file" accept=".xlsx" tabindex="-1" disabled><div class="file-control"><button type="button" class="elegir-excel" data-elegir="dashboard" disabled>Seleccionar Excel</button><span data-nombre="dashboard" class="file-name">Sin archivo</span></div></div></div>
-      <div class="source-card archivo"><span class="source-icon folder"></span><div class="source-copy"><label for="clientes">Base de clientes (C.P.)</label><input id="clientes" class="file-native" type="file" accept=".xlsx" tabindex="-1" disabled><div class="file-control"><button type="button" class="elegir-excel" data-elegir="clientes" disabled>Seleccionar Excel</button><span data-nombre="clientes" class="file-name">Sin archivo</span></div></div></div>
-      <div class="source-card"><span class="source-icon download"></span><div class="source-copy"><h3>Resultados</h3><p class="source-detail">Descarga local · ZIP con Excel</p><span class="source-note">96 MiB por archivo · 200 MiB total</span></div></div>
+      <button type="button" class="source-card tarjeta-carpeta" id="elegir_bases" disabled>
+        <span class="source-icon folder" aria-hidden="true"></span><span class="nombre-tarjeta">Carpeta de bases</span><span class="valor-tarjeta" id="nombre_bases">Seleccionar</span>
+      </button>
+      <button type="button" class="source-card tarjeta-carpeta" id="elegir_resultados" disabled>
+        <span class="source-icon folder" aria-hidden="true"></span><span class="nombre-tarjeta">Resultados</span><span class="valor-tarjeta" id="nombre_resultados">Seleccionar</span>
+      </button>
+      <button type="button" class="source-card tarjeta-carpeta" id="elegir_dashboard" disabled>
+        <span class="source-icon folder" aria-hidden="true"></span><span class="nombre-tarjeta">Consolidado Dashboard</span><span class="valor-tarjeta" id="nombre_dashboard">Seleccionar</span>
+      </button>
+      <button type="button" class="source-card tarjeta-carpeta" id="elegir_clientes" disabled>
+        <span class="source-icon folder" aria-hidden="true"></span><span class="nombre-tarjeta">Base de clientes</span><span class="valor-tarjeta" id="nombre_clientes">Seleccionar</span>
+      </button>
+      <input id="bases" class="file-native" type="file" webkitdirectory multiple tabindex="-1" aria-label="Carpeta de bases" disabled>
+      <input id="dashboard" class="file-native" type="file" accept=".xlsx" tabindex="-1" aria-label="Consolidado Dashboard" disabled>
+      <input id="clientes" class="file-native" type="file" accept=".xlsx" tabindex="-1" aria-label="Base de clientes" disabled>
     </div>
+    <p class="source-note ayuda-carpetas">Selecciona una carpeta con las bases del corte. El consolidado y la base de clientes son opcionales si están en esa carpeta.</p>
     <section class="panel period-panel">
       <div class="period-head"><h2 id="periodo">Periodo del corte</h2><span id="rotulo" class="status-pill idle">Sin detectar</span></div>
       <div class="metrics"><div class="metric"><span class="metric-label">Ola</span><strong id="ola" class="metric-value">—</strong></div><div class="metric"><span class="metric-label">Semana</span><strong id="semana" class="metric-value">—</strong></div><div class="metric"><span class="metric-label">Entrevistas</span><strong id="conteo" class="metric-value">—</strong></div></div>

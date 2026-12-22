@@ -43,8 +43,7 @@ async function ejecutar(msg) {
   let mounted=false;
   try {
     if(!["detectar","generar"].includes(msg.accion)) throw new Error("Acción no válida.");
-    if(!Array.isArray(msg.archivos) || msg.archivos.length!==5) throw new Error("Selecciona las cinco bases.");
-    const registros = {};
+    if(!Array.isArray(msg.archivos) || msg.archivos.length<5 || msg.archivos.length>250) throw new Error("Selecciona la carpeta con los cinco tipos de Excel; máximo 250 candidatos.");
     const archivosLocales = [];
     const vistos = new Set();
     let total=0;
@@ -55,9 +54,8 @@ async function ejecutar(msg) {
         throw new Error("Revisa extensiones y nombres. No se admiten rutas ni archivos repetidos.");
       vistos.add(file.name.toLowerCase()); total+=file.size;
       if(file.size===0 || file.size>MAX_FILE || total>MAX_TOTAL) throw new Error("Excede 96 MiB por archivo o 200 MiB en total.");
-      if(!["estatus","entrevistas","codificacion","dashboard","clientes"].includes(rol) || Object.hasOwn(registros,rol))
+      if(!["estatus","entrevistas","codificacion","dashboard","clientes"].includes(rol))
         throw new Error("Tipo de archivo no válido.");
-      registros[rol]=file.name;
       archivosLocales.push(file);
     }
     // WORKERFS da acceso de solo lectura a los File del dispositivo sin copiar
@@ -77,15 +75,12 @@ async function ejecutar(msg) {
       }
     }
     comunicar({tipo:"progreso",texto:msg.accion==="detectar"?"Validando libros y detectando corte…":"Validando FUNICO y generando Excel en tu equipo…"});
-    python.globals.set("argumentos_json", JSON.stringify({accion:msg.accion,nombres:registros,metas:msg.metas||{}}));
+    python.globals.set("argumentos_json", JSON.stringify({accion:msg.accion,metas:msg.metas||{}}));
     const raw=python.runPython(`
 import json
 args = json.loads(argumentos_json)
 try:
-    if args['accion'] == 'detectar':
-        r=navegador.detectar('/trabajo/entrada',args['nombres'])
-    else:
-        r=navegador.generar('/trabajo/entrada','/trabajo/salida',args['nombres'],args['metas'])
+    r=navegador.procesar_carpeta('/trabajo/entrada','/trabajo/salida',args['accion'],args['metas'])
 except Exception as exc:
     r={'estado':'error','mensaje':str(exc)[:500]}
 json.dumps(r,ensure_ascii=False)
