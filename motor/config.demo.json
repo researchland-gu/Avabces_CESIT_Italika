@@ -1,0 +1,119 @@
+{
+  "corte": {
+    "anio": 2030,
+    "mes": 3,
+    "ola": 999,
+    "semana": 1
+  },
+  "fuente_semana": "estatus",
+  "alcance_codificacion": "acumulado",
+  "insumos": {
+    "estatus": {
+      "archivo": "datos_demo/BDD con estatus DEMO ola 999 marzo semana 1 2030.xlsx",
+      "hoja": "BASE",
+      "fila_encabezado": 1,
+      "columnas": {
+        "FUNICO": "FUNICO",
+        "Estatus Tel 1": "Estatus Tel 1",
+        "Semana de contacto": {
+          "encabezado": "# Semana de contactacion",
+          "columna": "X"
+        },
+        "Estatus Tel 2": "Estatus Tel 2",
+        "Marca": "Marca",
+        "Tipo servicio": "TXTBASE",
+        "Tipo servicio detallado": "TSERV",
+        "Región": "REGION",
+        "Zona": "ZONA",
+        "Fecha de estatus": "Fecha",
+        "TBASE": "TBASE",
+        "Fecha de registro": "FECHAREG",
+        "Fecha de cierre": "FECHAOFF",
+        "Modelo": "MODELO",
+        "FOLIO": "FOLIO",
+        "SERIE": "SERIE",
+        "NO_CESIT": "NO_CESIT",
+        "ESTATUS": "ESTATUS",
+        "NOMCESIT": "NOMCESIT",
+        "CIUDAD": "CIUDAD",
+        "ESTADO": "ESTADO",
+        "C_P": "C_P",
+        "NOMBRE": "NOMBRE",
+        "NOM1": "NOM1",
+        "APE1": "APE1",
+        "APE2": "APE2",
+        "TELEFONO": "TELEFONO",
+        "TEL_2": "TEL_2",
+        "Semana de contacto Tel 2": {
+          "encabezado": "# Semana de contactacion",
+          "columna": "AA"
+        },
+        "Diferente cliente, mismo numero, mismo cesit": "Diferente cliente, mismo numero, mismo cesit",
+        "# Semana base cliente": "# Semana base cliente"
+      }
+    },
+    "entrevistas": {
+      "archivo": "datos_demo/BDD de entrevistas DEMO ola 999 marzo semana 1 2030.xlsx",
+      "hoja": "Entrevistas DEMO",
+      "fila_encabezado": 2,
+      "columnas": {
+        "FUNICO": "funico",
+        "CESIT": "no_cesit",
+        "IPN": "p1",
+        "Fecha de captura": "fechacap",
+        "Motivo": "p2",
+        "Mejoras": "P6",
+        "Edad": "edadr",
+        "Ocupación": "ocupa",
+        "Escolaridad": "p12",
+        "Primera moto": "p7",
+        "Te repararon correctamente tu italika": "p5_1",
+        "El servicio es rápido": "p5_2",
+        "El precio es adecuado": "p5_3",
+        "El personal es amable": "p5_4",
+        "La información otorgada acerca del servicio es clara": "p5_5",
+        "Sí cumplieron con todo lo que dijeron que iban hacer en mi moto": "p5_6"
+      }
+    },
+    "codificacion": {
+      "archivo": "datos_demo/COD BDD_IPN DEMO ola 999 marzo semana 1 2030.xlsx",
+      "hoja": "ITALIKA OLA999 SEMANA 1",
+      "fila_encabezado": 1,
+      "control_funico": {
+        "encabezado": "funico",
+        "columna": "AZ"
+      },
+      "columnas": {
+        "FUNICO": {
+          "encabezado": "funico",
+          "columna": "A"
+        },
+        "P2_NETO1": "P2_NETO1",
+        "P2_SUBNETO1": "P2_SUBNETO1",
+        "P2_NETO2": "P2_NETO2",
+        "P2_SUBNETO2": "P2_SUBNETO2",
+        "P2_NETO3": "P2_NETO3",
+        "P2_SUBNETO3": "P2_SUBNETO3",
+        "P2_NETO4": "P2_NETO4",
+        "P2_SUBNETO4": "P2_SUBNETO4",
+        "P6_NETO1": "P6_NETO1",
+        "P6_SUBNETO1": "P6_SUBNETO1",
+        "P6_NETO2": "P6_NETO2",
+        "P6_SUBNETO2": "P6_SUBNETO2",
+        "P6_NETO3": "P6_NETO3",
+        "P6_SUBNETO3": "P6_SUBNETO3",
+        "STATUS DE P2_NETO1": "STATUS DE P2_NETO1",
+        "STATUS DE P2_NETO2": "STATUS DE P2_NETO2",
+        "STATUS DE P2_NETO3": "STATUS DE P2_NETO3",
+        "STATUS DE P2_NETO4": "STATUS DE P2_NETO4"
+      }
+    }
+  },
+  "formato_entregas": true,
+  "metas_mensuales": {
+    "ITALIKA": 20,
+    "HERO": 5,
+    "BENELLI": 3,
+    "MORBIDELLI": 2
+  }
+}
